@@ -13,13 +13,16 @@ Public Module AppConfiguration
     ''' </summary>
     Public ReadOnly Property OutputFolder() As String
         Get
-            Dim oFolder As String = _Configuration("OutputFolder")
-            If String.IsNullOrWhiteSpace(oFolder) Then
-                Return AppDomain.CurrentDomain.BaseDirectory
-            End If
-            Return IO.Path.GetFullPath(oFolder)
+            Return ResolveOutputFolder(_Configuration("OutputFolder"))
         End Get
     End Property
+
+    Friend Function ResolveOutputFolder(ByVal pConfigured As String) As String
+        If String.IsNullOrWhiteSpace(pConfigured) Then
+            Return AppDomain.CurrentDomain.BaseDirectory
+        End If
+        Return IO.Path.GetFullPath(pConfigured)
+    End Function
 
     ''' <summary>
     ''' Color theme: "light", "dark" or "auto" (default; follows the Windows app mode). The choice the user
@@ -27,11 +30,15 @@ Public Module AppConfiguration
     ''' </summary>
     Public ReadOnly Property Theme() As String
         Get
-            If UserSettings.Theme.Length > 0 Then Return UserSettings.Theme
-
-            Dim oTheme As String = If(_Configuration("Theme"), String.Empty).Trim().ToLowerInvariant()
-            Return If(oTheme = "light" OrElse oTheme = "dark", oTheme, "auto")
+            Return ResolveTheme(UserSettings.Theme, _Configuration("Theme"))
         End Get
     End Property
+
+    Friend Function ResolveTheme(ByVal pUserTheme As String, ByVal pConfigured As String) As String
+        If Not String.IsNullOrEmpty(pUserTheme) Then Return pUserTheme
+
+        Dim oTheme As String = If(pConfigured, String.Empty).Trim().ToLowerInvariant()
+        Return If(oTheme = "light" OrElse oTheme = "dark", oTheme, "auto")
+    End Function
 
 End Module

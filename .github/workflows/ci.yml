@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet restore SystemInfo.slnx
+      - run: dotnet build SystemInfo.slnx --no-restore
+      - name: Test with coverage
+        run: >
+          dotnet test SystemInfo.slnx --no-build
+          --settings coverage.runsettings
+          --collect:"XPlat Code Coverage" --results-directory TestResults
+      - name: Coverage summary
+        shell: bash
+        run: |
+          file=$(find TestResults -name coverage.cobertura.xml | head -1)
+          rate=$(grep -o '<coverage line-rate="[0-9.]*"' "$file" | grep -o '[0-9.]*' | head -1)
+          echo "Line coverage: $(awk -v r="$rate" 'BEGIN { printf "%.1f%%", r * 100 }')" >> "$GITHUB_STEP_SUMMARY"

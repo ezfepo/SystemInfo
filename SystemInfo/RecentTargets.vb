@@ -16,8 +16,12 @@ Public Class RecentTargets
         End Function
     End Class
 
+    ''' <summary>Tests point this at a temporary file; empty = the real %LOCALAPPDATA% file.</summary>
+    Friend Shared Property FilePathOverride() As String = String.Empty
+
     Private Shared ReadOnly Property FilePath() As String
         Get
+            If FilePathOverride.Length > 0 Then Return FilePathOverride
             Return IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SystemInfo", "recent-targets.json")
         End Get
     End Property
