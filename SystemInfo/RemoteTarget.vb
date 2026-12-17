@@ -91,20 +91,24 @@ Public Class RemoteTarget
     ''' </summary>
     Public Sub EnsureReachable()
         If IsLocal Then Exit Sub
+        CheckPort(Host.Trim(), RpcEndpointMapperPort, ReachabilityTimeoutSeconds)
+    End Sub
 
+    ''' <summary>Opens (and closes) a TCP connection to the host or throws <see cref="TargetUnreachableException"/>.</summary>
+    Friend Shared Sub CheckPort(ByVal pHost As String, ByVal pPort As Integer, ByVal pTimeoutSeconds As Integer)
         Using oClient As New Sockets.TcpClient
-            Dim oConnect As Threading.Tasks.Task = oClient.ConnectAsync(Host.Trim(), RpcEndpointMapperPort)
+            Dim oConnect As Threading.Tasks.Task = oClient.ConnectAsync(pHost, pPort)
             Dim oCompleted As Boolean
             Try
-                oCompleted = oConnect.Wait(TimeSpan.FromSeconds(ReachabilityTimeoutSeconds))
+                oCompleted = oConnect.Wait(TimeSpan.FromSeconds(pTimeoutSeconds))
             Catch ex As AggregateException
                 If TypeOf ex.InnerException Is Sockets.SocketException AndAlso
                    CType(ex.InnerException, Sockets.SocketException).SocketErrorCode = Sockets.SocketError.HostNotFound Then
-                    Throw New TargetUnreachableException(Host.Trim(), TargetUnreachableException.ReasonEnum.NameNotFound, ex.InnerException)
+                    Throw New TargetUnreachableException(pHost, TargetUnreachableException.ReasonEnum.NameNotFound, ex.InnerException)
                 End If
-                Throw New TargetUnreachableException(Host.Trim(), TargetUnreachableException.ReasonEnum.NoResponse, ex.InnerException)
+                Throw New TargetUnreachableException(pHost, TargetUnreachableException.ReasonEnum.NoResponse, ex.InnerException)
             End Try
-            If Not oCompleted Then Throw New TargetUnreachableException(Host.Trim(), TargetUnreachableException.ReasonEnum.NoResponse, Nothing)
+            If Not oCompleted Then Throw New TargetUnreachableException(pHost, TargetUnreachableException.ReasonEnum.NoResponse, Nothing)
         End Using
     End Sub
 

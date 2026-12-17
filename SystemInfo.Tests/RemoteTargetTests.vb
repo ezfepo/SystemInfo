@@ -91,6 +91,37 @@ Namespace CDE.SystemInfo.Tests
         End Sub
 
         <Fact>
+        Public Sub CheckPort_succeeds_when_something_is_listening()
+            Dim oListener As New Sockets.TcpListener(IPAddress.Loopback, 0)
+            oListener.Start()
+            Try
+                RemoteTarget.CheckPort("127.0.0.1", CType(oListener.LocalEndpoint, IPEndPoint).Port, 3)
+            Finally
+                oListener.Stop()
+            End Try
+        End Sub
+
+        <Fact>
+        Public Sub CheckPort_reports_no_response_when_the_port_is_closed()
+            Dim oListener As New Sockets.TcpListener(IPAddress.Loopback, 0)
+            oListener.Start()
+            Dim oPort As Integer = CType(oListener.LocalEndpoint, IPEndPoint).Port
+            oListener.Stop()
+
+            Dim oException As TargetUnreachableException = Assert.Throws(Of TargetUnreachableException)(Sub() RemoteTarget.CheckPort("127.0.0.1", oPort, 3))
+
+            Assert.Equal(TargetUnreachableException.ReasonEnum.NoResponse, oException.Reason)
+            Assert.Contains("127.0.0.1", oException.Message)
+        End Sub
+
+        <Fact>
+        Public Sub CheckPort_reports_name_not_found_for_an_unknown_host()
+            Dim oException As TargetUnreachableException = Assert.Throws(Of TargetUnreachableException)(Sub() RemoteTarget.CheckPort("no-such-computer.invalid", 135, 3))
+
+            Assert.Equal(TargetUnreachableException.ReasonEnum.NameNotFound, oException.Reason)
+        End Sub
+
+        <Fact>
         Public Sub The_exception_message_depends_on_the_reason()
             Dim oMissing As New TargetUnreachableException("pc1", TargetUnreachableException.ReasonEnum.NameNotFound, Nothing)
             Dim oSilent As New TargetUnreachableException("pc1", TargetUnreachableException.ReasonEnum.NoResponse, Nothing)

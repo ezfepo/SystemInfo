@@ -26,7 +26,7 @@ Publish (VS Code task `publish`) is Release only and produces one self-contained
 
 ## Tests and CI
 
-`SystemInfo.Tests/` (xUnit, VB.NET, `OptionStrict On`) covers the logic that needs no window or remote computer: `ProcessorSupport` (Windows 11 processor verdicts), `ConnectionErrors`, `RemoteTarget` (local detection, connection options, scope paths), `ListViewSorter` and `NetworkDiscovery`. The app project exposes its `Friend` members to it (`InternalsVisibleTo`). `UserSettings` and `RecentTargets` are not tested: they read and write the real `%LOCALAPPDATA%\SystemInfo` folder.
+`SystemInfo.Tests/` (xUnit, VB.NET, `OptionStrict On`) covers the logic that needs no window or remote computer: `ProcessorSupport` (Windows 11 processor verdicts), `ConnectionErrors`, `RemoteTarget` (local detection, connection options, scope paths, `CheckPort` against a local listener), `ListViewSorter`, `NetworkDiscovery`, `AppConfiguration` (through its `ResolveOutputFolder`/`ResolveTheme` helpers) and `UserSettings`/`RecentTargets` (their `FilePathOverride` points them at a temporary file, so the tests never touch the real `%LOCALAPPDATA%\SystemInfo` folder). The app project exposes its `Friend` members to it (`InternalsVisibleTo`). `RemoteTarget.Probe` is not tested: it needs a WMI connection.
 
 `coverage.runsettings` leaves out the windows, controls, theme painting and WMI readers (they need a display or a real machine). Run with `dotnet test SystemInfo.slnx --settings coverage.runsettings --collect:"XPlat Code Coverage"`; without the exclusions the coverlet instrumentation takes minutes on `WMINamespace.vb`.
 
