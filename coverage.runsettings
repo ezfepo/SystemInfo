@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Coverage is reported for the logic that can run without a desktop or a remote computer.
+  Left out on purpose: the windows and controls, the theme painting and the WMI readers
+  (they need a display, or WMI data from a real machine).
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <ExcludeByFile>**/frm*.vb,**/*.Designer.vb,**/WMINamespace.vb,**/modConfigurations.vb,**/InventoryReaders.vb,**/WMIClassSources.vb,**/ProcessSystemInfo.vb,**/StdRegistry.vb,**/ConsoleRedir.vb,**/modMain.vb,**/SystemInfoRequest.vb,**/UiTheme.vb,**/ThemeApplier.vb,**/AccentProgressBar.vb,**/ScanProgressPanel.vb</ExcludeByFile>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

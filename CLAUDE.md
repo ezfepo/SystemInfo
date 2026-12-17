@@ -17,13 +17,20 @@ Windows desktop application (VB.NET / WinForms) that uses WMI to generate a hard
 ```bash
 dotnet build SystemInfo.slnx      # build
 dotnet run --project SystemInfo/SystemInfo.vbproj   # run
+dotnet test SystemInfo.slnx       # tests (xUnit, SystemInfo.Tests/)
 ```
 
 `Directory.Build.props` (project builds) and `Directory.Solution.props` (builds of `SystemInfo.slnx`, which otherwise default to Debug) default `Configuration` to `Release` when `-c`/`--configuration` isn't passed, so plain `dotnet build`/`clean`/`build -t:Rebuild` (and the VS Code tasks in `.vscode/tasks.json`) all produce Release output. Pass `-c Debug` explicitly to get a Debug build.
 
 Publish (VS Code task `publish`) is Release only and produces one self-contained `SystemInfo.exe` (win-x64, compressed, no .NET install needed) in `SystemInfo/bin/Release/net10.0-windows/win-x64/publish/`. The single-file switches live in the task's command line, not in the `.vbproj`, so plain builds keep their usual output folder. Equivalent command: `dotnet publish SystemInfo/SystemInfo.vbproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true`. `appsettings.json` stays next to the exe (optional) so the output folder can still be configured.
 
-No automated tests or CI configured.
+## Tests and CI
+
+`SystemInfo.Tests/` (xUnit, VB.NET, `OptionStrict On`) covers the logic that needs no window or remote computer: `ProcessorSupport` (Windows 11 processor verdicts), `ConnectionErrors`, `RemoteTarget` (local detection, connection options, scope paths), `ListViewSorter` and `NetworkDiscovery`. The app project exposes its `Friend` members to it (`InternalsVisibleTo`). `UserSettings` and `RecentTargets` are not tested: they read and write the real `%LOCALAPPDATA%\SystemInfo` folder.
+
+`coverage.runsettings` leaves out the windows, controls, theme painting and WMI readers (they need a display or a real machine). Run with `dotnet test SystemInfo.slnx --settings coverage.runsettings --collect:"XPlat Code Coverage"`; without the exclusions the coverlet instrumentation takes minutes on `WMINamespace.vb`.
+
+`.github/workflows/ci.yml` builds and runs the tests with coverage on `windows-latest` for pushes and pull requests to `master`.
 
 ## Architecture (main flow)
 
