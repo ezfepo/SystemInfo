@@ -12,8 +12,18 @@ Public Module UserSettings
     Private _Loaded As Boolean
     Private _Theme As String = String.Empty
 
+    ''' <summary>Tests point this at a temporary file; empty = the real %LOCALAPPDATA% file.</summary>
+    Friend Property FilePathOverride() As String = String.Empty
+
+    ''' <summary>Forgets what was read so the next access loads the file again (used by tests).</summary>
+    Friend Sub Reload()
+        _Loaded = False
+        _Theme = String.Empty
+    End Sub
+
     Private ReadOnly Property FilePath() As String
         Get
+            If FilePathOverride.Length > 0 Then Return FilePathOverride
             Return IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SystemInfo", "settings.json")
         End Get
     End Property
