@@ -8,6 +8,7 @@
     <AssemblyName>SystemInfo</AssemblyName>
     <StartupObject>SystemInfo.modMain</StartupObject>
     <MyType>WindowsFormsWithCustomSubMain</MyType>
+    <PublishDir>$(MSBuildThisFileDirectory)..\artifacts\release\</PublishDir>
     <OptionExplicit>On</OptionExplicit>
     <OptionCompare>Binary</OptionCompare>
     <OptionStrict>Off</OptionStrict>
