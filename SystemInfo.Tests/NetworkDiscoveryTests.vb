@@ -1,7 +1,7 @@
 Imports System.Net.Sockets
 Imports System.Threading
 
-Namespace CDE.SystemInfo.Tests
+Namespace SystemInfo.Tests
 
     Public Class NetworkDiscoveryTests
 

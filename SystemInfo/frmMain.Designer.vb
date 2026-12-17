@@ -62,7 +62,7 @@ Partial Class frmMain
         Me.mnuCopyValue = New System.Windows.Forms.ToolStripMenuItem()
         Me.mnuCopyRow = New System.Windows.Forms.ToolStripMenuItem()
         Me.pnlEmpty = New System.Windows.Forms.TableLayoutPanel()
-        Me.scanProgress = New CDE.SystemInfo.ScanProgressPanel()
+        Me.scanProgress = New SystemInfo.ScanProgressPanel()
         Me.flpEmpty = New System.Windows.Forms.FlowLayoutPanel()
         Me.lblEmptyTitle = New System.Windows.Forms.Label()
         Me.lblEmptyText = New System.Windows.Forms.Label()
@@ -73,7 +73,7 @@ Partial Class frmMain
         Me.flpRecent = New System.Windows.Forms.FlowLayoutPanel()
         Me.lnkOpenReport = New System.Windows.Forms.LinkLabel()
         Me.opfMain = New System.Windows.Forms.OpenFileDialog()
-        Me.bwProcessSystemInfo = New CDE.SystemInfo.ProcessSystemInfo()
+        Me.bwProcessSystemInfo = New SystemInfo.ProcessSystemInfo()
         Me.tmrStatus = New System.Windows.Forms.Timer(Me.components)
         Me.tipMain = New System.Windows.Forms.ToolTip(Me.components)
         Me.pnlHeader.SuspendLayout()
@@ -784,7 +784,7 @@ Partial Class frmMain
     Friend WithEvents mnuCopyValue As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents mnuCopyRow As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents pnlEmpty As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents scanProgress As CDE.SystemInfo.ScanProgressPanel
+    Friend WithEvents scanProgress As SystemInfo.ScanProgressPanel
     Friend WithEvents flpEmpty As System.Windows.Forms.FlowLayoutPanel
     Friend WithEvents lblEmptyTitle As System.Windows.Forms.Label
     Friend WithEvents lblEmptyText As System.Windows.Forms.Label
@@ -795,7 +795,7 @@ Partial Class frmMain
     Friend WithEvents flpRecent As System.Windows.Forms.FlowLayoutPanel
     Friend WithEvents lnkOpenReport As System.Windows.Forms.LinkLabel
     Friend WithEvents opfMain As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents bwProcessSystemInfo As CDE.SystemInfo.ProcessSystemInfo
+    Friend WithEvents bwProcessSystemInfo As SystemInfo.ProcessSystemInfo
     Friend WithEvents tmrStatus As System.Windows.Forms.Timer
     Friend WithEvents tipMain As System.Windows.Forms.ToolTip
 End Class

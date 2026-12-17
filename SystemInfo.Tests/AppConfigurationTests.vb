@@ -1,4 +1,4 @@
-Namespace CDE.SystemInfo.Tests
+Namespace SystemInfo.Tests
 
     Public Class AppConfigurationTests
 

@@ -28,7 +28,7 @@ Partial Class ScanProgressPanel
         Me.picIcon = New System.Windows.Forms.PictureBox()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.lblSubtitle = New System.Windows.Forms.Label()
-        Me.prgScan = New CDE.SystemInfo.AccentProgressBar()
+        Me.prgScan = New SystemInfo.AccentProgressBar()
         Me.lblStage = New System.Windows.Forms.Label()
         Me.lblPercent = New System.Windows.Forms.Label()
         Me.lblDetail = New System.Windows.Forms.Label()
@@ -218,7 +218,7 @@ Partial Class ScanProgressPanel
     Friend WithEvents picIcon As System.Windows.Forms.PictureBox
     Friend WithEvents lblTitle As System.Windows.Forms.Label
     Friend WithEvents lblSubtitle As System.Windows.Forms.Label
-    Friend WithEvents prgScan As CDE.SystemInfo.AccentProgressBar
+    Friend WithEvents prgScan As SystemInfo.AccentProgressBar
     Friend WithEvents lblStage As System.Windows.Forms.Label
     Friend WithEvents lblPercent As System.Windows.Forms.Label
     Friend WithEvents lblDetail As System.Windows.Forms.Label

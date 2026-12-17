@@ -1,6 +1,6 @@
 Imports System.Net
 
-Namespace CDE.SystemInfo.Tests
+Namespace SystemInfo.Tests
 
     Public Class RemoteTargetTests
 

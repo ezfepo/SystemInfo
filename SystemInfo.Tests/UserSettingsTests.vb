@@ -1,4 +1,4 @@
-Namespace CDE.SystemInfo.Tests
+Namespace SystemInfo.Tests
 
     ''' <summary>UserSettings keeps state in a module and a file; the tests point it at a temporary file.</summary>
     <Collection("UserFiles")>

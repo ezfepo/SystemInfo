@@ -1,4 +1,4 @@
-Namespace CDE.SystemInfo.Tests
+Namespace SystemInfo.Tests
 
     ''' <summary>RecentTargets reads and writes a file; the tests point it at a temporary one.</summary>
     <Collection("UserFiles")>

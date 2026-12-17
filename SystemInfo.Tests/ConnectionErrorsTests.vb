@@ -1,6 +1,6 @@
 Imports System.Runtime.InteropServices
 
-Namespace CDE.SystemInfo.Tests
+Namespace SystemInfo.Tests
 
     Public Class ConnectionErrorsTests
 
